@@ -1,9 +1,11 @@
-import { Text } from "react-native"
+import { Text, View } from "react-native"
 
 const Calculator = () => {
   return (
-    <Text>Calculator</Text>
-  )
+    <View>
+      <Text style={{ fontSize: 50, fontFamily: 'SpaceMono', color: 'white' }} >Calculator</Text>
+    </View>
+  );
 }
 
 export default Calculator
