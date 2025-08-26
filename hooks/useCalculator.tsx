@@ -12,7 +12,7 @@ export const useCalculator = () => {
     const [number, setNumber] = useState('0');
     const [prevNumber, setPrevNumber] = useState('0');
 
-    const lastOperation = useRef<Operator>(null);
+    const lastOperation = useRef<Operator>(undefined);
 
 
     useEffect(() => {
@@ -35,7 +35,7 @@ export const useCalculator = () => {
             }
 
             // Evaluar si es diferente de cero, no hay punto y es el primer número
-            if(numberString !== '0' && !number.includes('0')){
+            if(numberString !== '0' && !number.includes('.')){
                 return setNumber(numberString);
             }
 
@@ -49,6 +49,38 @@ export const useCalculator = () => {
 
     }
 
+    const clean = () => {
+        setNumber('0');
+        setPrevNumber('0');
+        setFormula('0');
+        lastOperation.current = undefined;
+    }
+
+    const toggleSign = () => {
+        if(number.includes('-')){
+            return setNumber(number.replace('-',''));
+        }
+        setNumber('-' + number);
+    }
+
+    const deleteLast = () => {
+        let currentSign = '';
+        let temporalNumber = number;
+
+        if(number.includes('-')){
+            currentSign = '-';
+            temporalNumber = number.substring(1);
+        }
+
+        if(temporalNumber.length > 1){
+            return setNumber(currentSign + temporalNumber.slice(0, -1));
+        }
+
+        setNumber('0');
+    }
+
+
+
     return {
         // Props
         formula,
@@ -56,6 +88,9 @@ export const useCalculator = () => {
         prevNumber,
 
         // Methods
-        buildNumber
+        buildNumber,
+        clean,
+        toggleSign,
+        deleteLast
     }
 }

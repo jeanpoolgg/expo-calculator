@@ -7,7 +7,7 @@ import { View } from "react-native";
 
 const Calculator = () => {
 
-  const { formula, buildNumber } = useCalculator();
+  const { formula, deleteLast, buildNumber, clean, toggleSign } = useCalculator();
 
   return (
     <View style={globalStyles.calculatorContainer} >
@@ -21,19 +21,19 @@ const Calculator = () => {
           label='C'
           blackText
           color={Colors.lightGray}
-          onPress={() => console.log('C')}
+          onPress={clean}
         />
         <CalculatorButton
           label='+/-'
           blackText
           color={Colors.lightGray}
-          onPress={() => console.log('+/-')}
+          onPress={toggleSign}
         />
         <CalculatorButton
           label='del'
           blackText
           color={Colors.lightGray}
-          onPress={() => console.log('del')}
+          onPress={deleteLast}
         />
         <CalculatorButton
           label='÷'
