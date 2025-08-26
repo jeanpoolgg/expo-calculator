@@ -7,13 +7,19 @@ import { View } from "react-native";
 
 const Calculator = () => {
 
-  const { formula, deleteLast, buildNumber, clean, toggleSign } = useCalculator();
+  const { formula, prevNumber, deleteLast, buildNumber, clean, toggleSign, divideOperation, multiplyOperation, subtractOperation, addOperation } = useCalculator();
 
   return (
     <View style={globalStyles.calculatorContainer} >
       <View style={{ paddingHorizontal: 30, marginBottom: 20 }}>
         <ThemeText variant="h1" >{formula}</ThemeText>
-        <ThemeText variant="h2" >250</ThemeText>
+
+        {formula === prevNumber ? (
+          <ThemeText variant="h2"> </ThemeText>
+        ) :
+          <ThemeText variant="h2">{prevNumber}</ThemeText>
+        }
+
       </View>
 
       <View style={globalStyles.row}>
@@ -38,7 +44,7 @@ const Calculator = () => {
         <CalculatorButton
           label='÷'
           color={Colors.orange}
-          onPress={() => console.log('÷')}
+          onPress={divideOperation}
         />
       </View>
       <View style={globalStyles.row}>
@@ -63,7 +69,7 @@ const Calculator = () => {
         <CalculatorButton
           label='x'
           color={Colors.orange}
-          onPress={() => console.log('x')}
+          onPress={multiplyOperation}
         />
       </View>
       <View style={globalStyles.row}>
@@ -88,7 +94,7 @@ const Calculator = () => {
         <CalculatorButton
           label='-'
           color={Colors.orange}
-          onPress={() => console.log('-')}
+          onPress={subtractOperation}
         />
       </View>
       <View style={globalStyles.row}>
@@ -113,7 +119,7 @@ const Calculator = () => {
         <CalculatorButton
           label='+'
           color={Colors.orange}
-          onPress={() => console.log('+')}
+          onPress={addOperation}
         />
       </View>
       <View style={globalStyles.row}>
