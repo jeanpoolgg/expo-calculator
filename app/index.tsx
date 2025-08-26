@@ -1,9 +1,9 @@
 import CalculatorButton from "@/components/CalculatorButton";
 import ThemeText from "@/components/ThemeText";
+import { Colors } from "@/constants/Colors";
 import { useCalculator } from "@/hooks/useCalculator";
 import { globalStyles } from "@/styles/global-styles";
 import { View } from "react-native";
-import { Colors } from "react-native/Libraries/NewAppScreen";
 
 const Calculator = () => {
 
