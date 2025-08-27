@@ -15,7 +15,7 @@ export const useCalculator = () => {
     const lastOperation = useRef<Operator>(undefined);
 
     useEffect(() => {
-        if(lastOperation.current){
+        if (lastOperation.current) {
             const firstFormulaPart = formula.split(' ').at(0);
             setFormula(`${firstFormulaPart} ${lastOperation.current} ${number}`)
         } else {
@@ -25,31 +25,60 @@ export const useCalculator = () => {
 
 
     useEffect(() => {
-        // todo: calcular subResultado
-        // setPrevNumber(number);
-    }, [number])
+        const subResult = calculateSubResult();
+        setPrevNumber(`${subResult}`);
+    }, [formula])
+
+    const calculateSubResult = () => {
+        const [firstValue, operation, secondValue] = formula.split(' ');
+        const num1 = Number(firstValue);
+        const num2 = Number(secondValue); // NaN
+
+        if (isNaN(num2)) return num1;
+
+        switch (operation) {
+            case Operator.add:
+                return num1 + num2;
+            case Operator.subtract:
+                return num1 - num2;
+            case Operator.multiply:
+                return num1 * num2;
+            case Operator.divide:
+                return num1 / num2;
+            default:
+                throw new Error(`Operation ${operation} not implemented`);
+        }
+    }
+
+    const calculateResult = () => {
+        const result = calculateSubResult();
+        setFormula(`${result}`);
+        lastOperation.current = undefined;
+        setPrevNumber('0');
+        setNumber(`${result}`);
+    }
 
     const buildNumber = (numberString: string) => {
         // Verificar si ya existe el punto decimal
         if (number.includes('.') && numberString === '.') return;
 
-        if (number.startsWith('0') || number.startsWith('-0') ){
-            if(numberString === '.'){
+        if (number.startsWith('0') || number.startsWith('-0')) {
+            if (numberString === '.') {
                 return setNumber(number + numberString);
             }
 
             // Evaluar si es otro cero y no hay punto
-            if(numberString === '0' && number.includes('.')){
+            if (numberString === '0' && number.includes('.')) {
                 return setNumber(number + numberString);
             }
 
             // Evaluar si es diferente de cero, no hay punto y es el primer número
-            if(numberString !== '0' && !number.includes('.')){
+            if (numberString !== '0' && !number.includes('.')) {
                 return setNumber(numberString);
             }
 
             // Evitar el 0000000.00
-            if (numberString === '0' && !number.includes('.')){
+            if (numberString === '0' && !number.includes('.')) {
                 return;
             }
         }
@@ -66,8 +95,8 @@ export const useCalculator = () => {
     }
 
     const toggleSign = () => {
-        if(number.includes('-')){
-            return setNumber(number.replace('-',''));
+        if (number.includes('-')) {
+            return setNumber(number.replace('-', ''));
         }
         setNumber('-' + number);
     }
@@ -76,12 +105,12 @@ export const useCalculator = () => {
         let currentSign = '';
         let temporalNumber = number;
 
-        if(number.includes('-')){
+        if (number.includes('-')) {
             currentSign = '-';
             temporalNumber = number.substring(1);
         }
 
-        if(temporalNumber.length > 1){
+        if (temporalNumber.length > 1) {
             return setNumber(currentSign + temporalNumber.slice(0, -1));
         }
 
@@ -89,9 +118,9 @@ export const useCalculator = () => {
     }
 
     const setLastNumber = () => {
-        // todo: calculate result
+        calculateResult();
 
-        if(number.endsWith('.')){
+        if (number.endsWith('.')) {
             setPrevNumber(number.slice(0, -1));
         }
 
@@ -135,6 +164,8 @@ export const useCalculator = () => {
         divideOperation,
         multiplyOperation,
         subtractOperation,
-        addOperation
+        addOperation,
+        calculateSubResult,
+        calculateResult
     }
 }
